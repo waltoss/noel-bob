@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1010" width="1100" height="1010" font-family="Helvetica, Arial, sans-serif">
+<rect width="1100" height="1010" fill="#fafafa"/>
+<text x="30" y="38" font-size="22" font-weight="bold" fill="#222">Câblage ESP32 DevKit ↔ écran TFT 2.8" ILI9341 + tactile XPT2046</text>
+<rect x="30" y="170" width="300" height="502" rx="8" fill="#b71c1c"/>
+<rect x="48" y="196" width="170" height="450" rx="4" fill="#111"/>
+<rect x="58" y="206" width="150" height="430" fill="#263238"/>
+<text x="133" y="415" font-size="15" fill="#90a4ae" text-anchor="middle">Écran 2.8"</text>
+<text x="133" y="436" font-size="12" fill="#90a4ae" text-anchor="middle">320×240 · ILI9341</text>
+<text x="180" y="188" font-size="12" fill="#ffcdd2" text-anchor="middle">module vu côté broches (14 pins)</text>
+<text x="316" y="204.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">VCC</text>
+<circle cx="330" cy="200" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="238.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">GND</text>
+<circle cx="330" cy="234" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="272.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">CS</text>
+<circle cx="330" cy="268" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="306.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">RESET</text>
+<circle cx="330" cy="302" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="340.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">DC</text>
+<circle cx="330" cy="336" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="374.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">SDI (MOSI)</text>
+<circle cx="330" cy="370" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="408.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">SCK</text>
+<circle cx="330" cy="404" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="442.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">LED</text>
+<circle cx="330" cy="438" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="476.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">SDO (MISO)</text>
+<circle cx="330" cy="472" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="510.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">T_CLK</text>
+<circle cx="330" cy="506" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="544.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">T_CS</text>
+<circle cx="330" cy="540" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="578.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">T_DIN</text>
+<circle cx="330" cy="574" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="612.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">T_DO</text>
+<circle cx="330" cy="608" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="316" y="646.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">T_IRQ</text>
+<circle cx="330" cy="642" r="5.5" fill="#ffd54f" stroke="#5d4037"/>
+<text x="344" y="646.5" font-size="12" fill="#888" font-style="italic">non branché</text>
+<rect x="700" y="195" width="200" height="495" rx="8" fill="#1b1b1b"/>
+<rect x="752" y="203" width="96" height="120" rx="3" fill="#9e9e9e"/>
+<text x="800" y="258" font-size="12" fill="#333" text-anchor="middle" font-weight="bold">ESP-WROOM-32</text>
+<text x="800" y="276" font-size="10" fill="#444" text-anchor="middle">(antenne en haut)</text>
+<rect x="775" y="668" width="50" height="34" rx="5" fill="#bdbdbd" stroke="#616161"/>
+<text x="800" y="690" font-size="11" fill="#333" text-anchor="middle">USB-C</text>
+<text x="800" y="480" font-size="15" fill="#757575" text-anchor="middle">ESP32</text>
+<text x="800" y="498" font-size="11" fill="#757575" text-anchor="middle">DevKit 30 broches</text>
+<text x="714" y="234.5" font-size="13" font-weight="normal" fill="#666">EN</text>
+<circle cx="700" cy="230" r="5.5" fill="#555" stroke="#333"/>
+<text x="714" y="264.5" font-size="13" font-weight="normal" fill="#666">VP</text>
+<circle cx="700" cy="260" r="5.5" fill="#555" stroke="#333"/>
+<text x="714" y="294.5" font-size="13" font-weight="normal" fill="#666">VN</text>
+<circle cx="700" cy="290" r="5.5" fill="#555" stroke="#333"/>
+<text x="714" y="324.5" font-size="13" font-weight="normal" fill="#666">D34</text>
+<circle cx="700" cy="320" r="5.5" fill="#555" stroke="#333"/>
+<text x="714" y="354.5" font-size="13" font-weight="normal" fill="#666">D35</text>
+<circle cx="700" cy="350" r="5.5" fill="#555" stroke="#333"/>
+<text x="714" y="384.5" font-size="13" font-weight="normal" fill="#666">D32</text>
+<circle cx="700" cy="380" r="5.5" fill="#555" stroke="#333"/>
+<text x="714" y="414.5" font-size="13" font-weight="normal" fill="#666">D33</text>
+<circle cx="700" cy="410" r="5.5" fill="#555" stroke="#333"/>
+<text x="714" y="444.5" font-size="13" font-weight="bold" fill="#fff">D25</text>
+<circle cx="700" cy="440" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="714" y="474.5" font-size="13" font-weight="bold" fill="#fff">D26</text>
+<circle cx="700" cy="470" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="714" y="504.5" font-size="13" font-weight="bold" fill="#fff">D27</text>
+<circle cx="700" cy="500" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="714" y="534.5" font-size="13" font-weight="bold" fill="#fff">D14</text>
+<circle cx="700" cy="530" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="714" y="564.5" font-size="13" font-weight="normal" fill="#666">D12</text>
+<circle cx="700" cy="560" r="5.5" fill="#555" stroke="#333"/>
+<text x="714" y="594.5" font-size="13" font-weight="normal" fill="#666">D13</text>
+<circle cx="700" cy="590" r="5.5" fill="#555" stroke="#333"/>
+<text x="714" y="624.5" font-size="13" font-weight="normal" fill="#666">GND</text>
+<circle cx="700" cy="620" r="5.5" fill="#555" stroke="#333"/>
+<text x="714" y="654.5" font-size="13" font-weight="bold" fill="#fff">VIN</text>
+<circle cx="700" cy="650" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="886" y="234.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">D23</text>
+<circle cx="900" cy="230" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="886" y="264.5" font-size="13" font-weight="normal" fill="#666" text-anchor="end">D22</text>
+<circle cx="900" cy="260" r="5.5" fill="#555" stroke="#333"/>
+<text x="886" y="294.5" font-size="13" font-weight="normal" fill="#666" text-anchor="end">TX0</text>
+<circle cx="900" cy="290" r="5.5" fill="#555" stroke="#333"/>
+<text x="886" y="324.5" font-size="13" font-weight="normal" fill="#666" text-anchor="end">RX0</text>
+<circle cx="900" cy="320" r="5.5" fill="#555" stroke="#333"/>
+<text x="886" y="354.5" font-size="13" font-weight="normal" fill="#666" text-anchor="end">D21</text>
+<circle cx="900" cy="350" r="5.5" fill="#555" stroke="#333"/>
+<text x="886" y="384.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">D19</text>
+<circle cx="900" cy="380" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="886" y="414.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">D18</text>
+<circle cx="900" cy="410" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="886" y="444.5" font-size="13" font-weight="normal" fill="#666" text-anchor="end">D5</text>
+<circle cx="900" cy="440" r="5.5" fill="#555" stroke="#333"/>
+<text x="886" y="474.5" font-size="13" font-weight="normal" fill="#666" text-anchor="end">TX2</text>
+<circle cx="900" cy="470" r="5.5" fill="#555" stroke="#333"/>
+<text x="886" y="504.5" font-size="13" font-weight="normal" fill="#666" text-anchor="end">RX2</text>
+<circle cx="900" cy="500" r="5.5" fill="#555" stroke="#333"/>
+<text x="886" y="534.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">D4</text>
+<circle cx="900" cy="530" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="886" y="564.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">D2</text>
+<circle cx="900" cy="560" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="886" y="594.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">D15</text>
+<circle cx="900" cy="590" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="886" y="624.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">GND</text>
+<circle cx="900" cy="620" r="5.5" fill="#ffd54f" stroke="#333"/>
+<text x="886" y="654.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="end">3V3</text>
+<circle cx="900" cy="650" r="5.5" fill="#ffd54f" stroke="#333"/>
+<path d="M336,234 H360 V80 H1040 V620 H906" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,234 H360 V80 H1040 V620 H906" fill="none" stroke="#212121" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,268 H380 V92 H1020 V590 H906" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,268 H380 V92 H1020 V590 H906" fill="none" stroke="#fb8c00" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,302 H400 V104 H1000 V530 H906" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,302 H400 V104 H1000 V530 H906" fill="none" stroke="#8d6e63" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,336 H420 V116 H980 V560 H906" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,336 H420 V116 H980 V560 H906" fill="none" stroke="#8e24aa" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,370 H440 V128 H960 V230 H906" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,370 H440 V128 H960 V230 H906" fill="none" stroke="#1e88e5" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,404 H460 V140 H940 V410 H906" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,404 H460 V140 H940 V410 H906" fill="none" stroke="#43a047" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,472 H480 V152 H920 V380 H906" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,472 H480 V152 H920 V380 H906" fill="none" stroke="#c9a400" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,200 H346 V66 H1062 V742 H664 V650 H694" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,200 H346 V66 H1062 V742 H664 V650 H694" fill="none" stroke="#e53935" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,506 H560 V440 H694" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,506 H560 V440 H694" fill="none" stroke="#00897b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,540 H590 V470 H694" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,540 H590 V470 H694" fill="none" stroke="#78909c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,574 H620 V500 H694" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,574 H620 V500 H694" fill="none" stroke="#3949ab" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,608 H650 V530 H694" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,608 H650 V530 H694" fill="none" stroke="#7cb342" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336,438 H372" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M336,438 H372" fill="none" stroke="#ec407a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="372" y="426" width="96" height="24" rx="12" fill="#ec407a"/>
+<text x="420" y="442.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">→ 3V3</text>
+<path d="M906,650 H930" fill="none" stroke="#fafafa" stroke-width="7" stroke-linejoin="round"/>
+<path d="M906,650 H930" fill="none" stroke="#ec407a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="930" y="638" width="110" height="24" rx="12" fill="#ec407a"/>
+<text x="985" y="654.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">← LED écran</text>
+<text x="520" y="766" font-size="12" fill="#e53935">fil rouge VCC : fait le tour par l'extérieur jusqu'à VIN (5 V)</text>
+<text x="30" y="800" font-size="16" font-weight="bold" fill="#222">Table de câblage (13 fils femelle-femelle)</text>
+<rect x="30" y="818" width="34" height="8" rx="4" fill="#e53935"/>
+<text x="76" y="828" font-size="13.5" fill="#222"><tspan font-weight="bold">VCC</tspan></text>
+<text x="180" y="828" font-size="13.5" fill="#222">→ <tspan font-weight="bold">VIN (5 V)</tspan></text>
+<text x="280" y="828" font-size="12.5" fill="#666">alim écran — J1 doit être ouvert</text>
+<rect x="30" y="842" width="34" height="8" rx="4" fill="#212121"/>
+<text x="76" y="852" font-size="13.5" fill="#222"><tspan font-weight="bold">GND</tspan></text>
+<text x="180" y="852" font-size="13.5" fill="#222">→ <tspan font-weight="bold">GND</tspan></text>
+<text x="280" y="852" font-size="12.5" fill="#666">masse</text>
+<rect x="30" y="866" width="34" height="8" rx="4" fill="#fb8c00"/>
+<text x="76" y="876" font-size="13.5" fill="#222"><tspan font-weight="bold">CS</tspan></text>
+<text x="180" y="876" font-size="13.5" fill="#222">→ <tspan font-weight="bold">D15</tspan></text>
+<text x="280" y="876" font-size="12.5" fill="#666">sélection écran</text>
+<rect x="30" y="890" width="34" height="8" rx="4" fill="#8d6e63"/>
+<text x="76" y="900" font-size="13.5" fill="#222"><tspan font-weight="bold">RESET</tspan></text>
+<text x="180" y="900" font-size="13.5" fill="#222">→ <tspan font-weight="bold">D4</tspan></text>
+<text x="280" y="900" font-size="12.5" fill="#666">reset écran</text>
+<rect x="30" y="914" width="34" height="8" rx="4" fill="#8e24aa"/>
+<text x="76" y="924" font-size="13.5" fill="#222"><tspan font-weight="bold">DC</tspan></text>
+<text x="180" y="924" font-size="13.5" fill="#222">→ <tspan font-weight="bold">D2</tspan></text>
+<text x="280" y="924" font-size="12.5" fill="#666">data / commande</text>
+<rect x="30" y="938" width="34" height="8" rx="4" fill="#1e88e5"/>
+<text x="76" y="948" font-size="13.5" fill="#222"><tspan font-weight="bold">SDI (MOSI)</tspan></text>
+<text x="180" y="948" font-size="13.5" fill="#222">→ <tspan font-weight="bold">D23</tspan></text>
+<text x="280" y="948" font-size="12.5" fill="#666">données → écran</text>
+<rect x="30" y="962" width="34" height="8" rx="4" fill="#43a047"/>
+<text x="76" y="972" font-size="13.5" fill="#222"><tspan font-weight="bold">SCK</tspan></text>
+<text x="180" y="972" font-size="13.5" fill="#222">→ <tspan font-weight="bold">D18</tspan></text>
+<text x="280" y="972" font-size="12.5" fill="#666">horloge écran</text>
+<rect x="560" y="818" width="34" height="8" rx="4" fill="#ec407a"/>
+<text x="606" y="828" font-size="13.5" fill="#222"><tspan font-weight="bold">LED</tspan></text>
+<text x="710" y="828" font-size="13.5" fill="#222">→ <tspan font-weight="bold">3V3</tspan></text>
+<text x="810" y="828" font-size="12.5" fill="#666">rétroéclairage</text>
+<rect x="560" y="842" width="34" height="8" rx="4" fill="#c9a400"/>
+<text x="606" y="852" font-size="13.5" fill="#222"><tspan font-weight="bold">SDO (MISO)</tspan></text>
+<text x="710" y="852" font-size="13.5" fill="#222">→ <tspan font-weight="bold">D19</tspan></text>
+<text x="810" y="852" font-size="12.5" fill="#666">données ← écran</text>
+<rect x="560" y="866" width="34" height="8" rx="4" fill="#00897b"/>
+<text x="606" y="876" font-size="13.5" fill="#222"><tspan font-weight="bold">T_CLK</tspan></text>
+<text x="710" y="876" font-size="13.5" fill="#222">→ <tspan font-weight="bold">D25</tspan></text>
+<text x="810" y="876" font-size="12.5" fill="#666">horloge tactile</text>
+<rect x="560" y="890" width="34" height="8" rx="4" fill="#78909c"/>
+<text x="606" y="900" font-size="13.5" fill="#222"><tspan font-weight="bold">T_CS</tspan></text>
+<text x="710" y="900" font-size="13.5" fill="#222">→ <tspan font-weight="bold">D26</tspan></text>
+<text x="810" y="900" font-size="12.5" fill="#666">sélection tactile</text>
+<rect x="560" y="914" width="34" height="8" rx="4" fill="#3949ab"/>
+<text x="606" y="924" font-size="13.5" fill="#222"><tspan font-weight="bold">T_DIN</tspan></text>
+<text x="710" y="924" font-size="13.5" fill="#222">→ <tspan font-weight="bold">D27</tspan></text>
+<text x="810" y="924" font-size="12.5" fill="#666">données → tactile</text>
+<rect x="560" y="938" width="34" height="8" rx="4" fill="#7cb342"/>
+<text x="606" y="948" font-size="13.5" fill="#222"><tspan font-weight="bold">T_DO</tspan></text>
+<text x="710" y="948" font-size="13.5" fill="#222">→ <tspan font-weight="bold">D14</tspan></text>
+<text x="810" y="948" font-size="12.5" fill="#666">données ← tactile</text>
+<text x="606" y="972" font-size="13.5" fill="#222"><tspan font-weight="bold">T_IRQ</tspan></text>
+<text x="710" y="972" font-size="13.5" fill="#222">→ <tspan font-weight="bold">—</tspan></text>
+<text x="810" y="972" font-size="12.5" fill="#666">non branché</text>
+<text x="30" y="1000" font-size="12" fill="#888">Dessin basé sur un DevKit 30 broches (USB en bas). Si ta carte diffère, fie-toi aux étiquettes gravées (D23 peut s'écrire G23, IO23 ou 23), pas à la position.</text>
+</svg>
