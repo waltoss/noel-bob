@@ -13,6 +13,7 @@ Adafruit_ILI9341 display(PIN_DISPLAY_CS, PIN_DISPLAY_DC, PIN_DISPLAY_RESET);
 namespace {
 
 constexpr uint8_t LANDSCAPE = 1;  // rotation index shared by display and touch
+constexpr uint8_t PORTRAIT = 0;   // display only: touch is converted in readTouch()
 constexpr uint16_t RELEASE_SETTLE_MS = 250;
 
 // Measured on this unit. Used until a calibration is saved to flash.
@@ -25,6 +26,7 @@ SPIClass touchBus(HSPI);
 XPT2046_Touchscreen touchPanel(PIN_TOUCH_CS);
 Preferences storage;
 Calibration activeCalibration = DEFAULT_CALIBRATION;
+Orientation activeOrientation = Orientation::Landscape;
 
 void loadCalibration() {
   Calibration saved;
@@ -54,6 +56,11 @@ void begin() {
                 activeCalibration.top, activeCalibration.bottom);
 }
 
+void setOrientation(Orientation orientation) {
+  activeOrientation = orientation;
+  display.setRotation(orientation == Orientation::Portrait ? PORTRAIT : LANDSCAPE);
+}
+
 bool isTouched() { return touchPanel.touched(); }
 
 bool readRawTouch(TouchPoint &point) {
@@ -70,8 +77,16 @@ bool readTouch(TouchPoint &point) {
   // map() also handles reversed ranges, which is how a mirrored panel shows up.
   long x = map(raw.x, activeCalibration.left, activeCalibration.right, 0, SCREEN_WIDTH - 1);
   long y = map(raw.y, activeCalibration.top, activeCalibration.bottom, 0, SCREEN_HEIGHT - 1);
-  point.x = constrain(x, 0, SCREEN_WIDTH - 1);
-  point.y = constrain(y, 0, SCREEN_HEIGHT - 1);
+  x = constrain(x, 0, SCREEN_WIDTH - 1);
+  y = constrain(y, 0, SCREEN_HEIGHT - 1);
+  if (activeOrientation == Orientation::Portrait) {
+    // The panel is always read in landscape; turn the point a quarter turn.
+    point.x = SCREEN_HEIGHT - 1 - y;
+    point.y = x;
+  } else {
+    point.x = x;
+    point.y = y;
+  }
   point.pressure = raw.pressure;
   return true;
 }

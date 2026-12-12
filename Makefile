@@ -19,10 +19,10 @@ CORE := esp32:esp32@3.3.12
 LIBS := "Adafruit ILI9341@1.7.0" "Adafruit GFX Library@1.13.0" "XPT2046_Touchscreen@1.4"
 
 .DEFAULT_GOAL := help
-.PHONY: help setup build flash monitor run log apps ports ide clean check-app check-port
+.PHONY: help setup build flash monitor run log screenshot apps ports ide clean check-app check-port
 
 help: ## Show this help
-	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  make %-9s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  make %-11s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 	@echo
 	@echo "  Options:  APP=<name> (default: $(APP))   PORT=<device>   SECS=<n> for log"
 	@echo "  Apps:     $(APPS)"
@@ -46,6 +46,9 @@ run: flash monitor ## Flash, then open the monitor
 
 log: check-port ## Restart the board and print SECS seconds of output (script-friendly)
 	@python3 tools/serial_log.py $(PORT) --baud $(BAUD) --seconds $(SECS)
+
+screenshot: check-port ## Save what the app is drawing to build/screenshot.png (apps that support it)
+	@python3 tools/screenshot.py $(PORT) --baud $(BAUD)
 
 apps: ## List the apps
 	@for app in $(APPS); do echo "  $$app"; done

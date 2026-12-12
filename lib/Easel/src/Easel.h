@@ -35,6 +35,11 @@ extern Adafruit_ILI9341 display;
 // Starts serial, display and touch, and loads the saved calibration.
 void begin();
 
+// Landscape is 320 wide x 240 tall (the default). Portrait is 240 wide x 320
+// tall. Drawing and readTouch() both follow the chosen orientation.
+enum class Orientation { Landscape, Portrait };
+void setOrientation(Orientation orientation);
+
 // Stylus position in screen pixels. Returns false when nothing touches.
 bool readTouch(TouchPoint &point);
 

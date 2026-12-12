@@ -22,6 +22,7 @@ Plug the board in with a USB **data** cable; the port is found automatically.
 | `make monitor` | Live serial output (Ctrl-C to quit) |
 | `make run` | Flash, then open the monitor |
 | `make log` | Restart the board and print 8 s of output, then exit (good for scripts and AI agents) |
+| `make screenshot` | Save what the app is drawing to `build/screenshot.png` (apps that answer the `s` serial command, such as `santa` and `tower`) |
 | `make apps` | List the apps |
 | `make ports` | List serial ports |
 | `make clean` | Delete build output |
@@ -39,6 +40,9 @@ make log SECS=15
 apps/            one folder per program; each is flashed on its own
   hardware_check/  test pattern + a dot that follows the stylus
   calibration/     touch calibration (saved on the board, reused by all apps)
+  snow/            falling snow that piles up on what you draw; pressure sets the brush size
+  santa/           animated Santa puppet; snow lands on him, tap him to shake it off
+  tower/           Bob on his rope on the CMA CGM tower: drag him, let him swing, light the windows
 lib/Easel/       shared hardware layer: pins, display, touch, calibration
 docs/wiring.svg  wiring diagram
 tools/           helper scripts used by the Makefile
