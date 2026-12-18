@@ -2,12 +2,14 @@
 // while it snows over Marseille. Touch the screen and he follows the stylus;
 // let go and he swings like a pendulum. Every window he passes lights up.
 // Light (nearly) all of them for a surprise. The board's reset button starts over.
+// That he did it once is kept on the board: it opens the next card of the menu.
 //
 // The game is started with tower::begin() and runs by calling tower::update()
 // over and over.
 #pragma once
 
 #include <Easel.h>
+#include <Preferences.h>
 
 #include "Bob.h"
 #include "Scene.h"
@@ -87,9 +89,27 @@ float snowOnRoof[SCENE_WIDTH];
 bool won = false;
 bool screenshotRequested = false;
 
-// Set by the menu app: called when the "<" in the top-left corner is touched.
-// When it is not set (the game flashed on its own) there is no "<".
+// Set by the menu app: called when the "<" in the top-left corner is touched,
+// or the big MENU button shown once all windows are lit. When it is not set
+// (the game flashed on its own) there is neither.
 void (*backToMenu)() = nullptr;
+constexpr Rect MENU_BUTTON = {60, 284, 120, 32};
+
+Preferences progress;
+bool completed = false;  // has he ever lit the whole tower?
+
+// Reads from the board's memory whether the tower was ever completed.
+void loadProgress() {
+  progress.begin("tower");
+  completed = progress.getBool("completed", false);
+}
+
+// Remembers (or forgets) that the tower was completed.
+void setCompleted(bool done) {
+  progress.begin("tower");
+  progress.putBool("completed", done);
+  completed = done;
+}
 
 // Later: return the board's tilt (radians) from the accelerometer here, and
 // Bob will swing when the board is tilted.
@@ -299,7 +319,14 @@ void celebrate() {
   background->setTextColor(MESSAGE);
   background->setCursor((SCENE_WIDTH - strlen(WIN_MESSAGE) * 12) / 2, 2);
   background->print(WIN_MESSAGE);
+  if (backToMenu) {
+    background->fillRoundRect(MENU_BUTTON.x, MENU_BUTTON.y, MENU_BUTTON.w, MENU_BUTTON.h, 8, MESSAGE);
+    background->setTextColor(CORE);
+    background->setCursor(MENU_BUTTON.x + MENU_BUTTON.w / 2 - 24, MENU_BUTTON.y + 9);
+    background->print("MENU");
+  }
   background->setTextSize(1);
+  setCompleted(true);
   restoreBackgroundAround({0, 0, SCENE_WIDTH, SCENE_HEIGHT}, spriteRect);
   memset(ropeWidth, 0, sizeof(ropeWidth));  // the rope was wiped too: draw it all again
   Serial.println("tower: all windows lit!");
@@ -336,8 +363,9 @@ void updateSwing(float seconds) {
   easel::TouchPoint touch;
   bool touching = easel::readTouch(touch);
   // Only a fresh touch in the corner counts, not dragging Bob through it.
-  if (touching && !wasTouching && backToMenu && touch.x < MENU_CORNER && touch.y < MENU_CORNER) {
-    backToMenu();
+  if (touching && !wasTouching && backToMenu) {
+    bool onCorner = touch.x < MENU_CORNER && touch.y < MENU_CORNER;
+    if (onCorner || (won && MENU_BUTTON.contains(touch.x, touch.y))) backToMenu();
   }
   wasTouching = touching;
   if (touching) {

@@ -9,7 +9,7 @@
 #include <Easel.h>
 #include <Shapes.h>
 
-#include "Picture.h"
+#include <Picture.h>
 
 // --- Tunables
 constexpr int16_t SNOW_FLAKE_COUNT = 80;

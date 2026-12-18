@@ -5,8 +5,8 @@
 // drawn on the screen over it (the snow) can be wiped off again by copying
 // the picture's pixels back.
 //
-// It takes about half of the board's free memory, so delete it before
-// starting a game.
+// It takes about half of the board's free memory, so keep only one, and
+// delete it before starting something else that needs room.
 #pragma once
 
 #include <Easel.h>

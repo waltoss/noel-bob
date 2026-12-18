@@ -136,11 +136,28 @@ class Board:
         except serial.SerialException as error:
             fail(f"Cannot open {port}: {error}\n(Is a monitor still open on it?)")
 
+        self.link.reset_input_buffer()
+
     def __enter__(self):
         return self
 
     def __exit__(self, *_):
+        self.link.reset_input_buffer()
         self.link.close()
+
+    def drain(self, quiet_seconds=1.5, at_most=6):
+        """Reads and drops what the board is printing, until it stays quiet for a moment.
+
+        Text left unread when the port closes is trouble: on macOS the USB
+        driver can then replay it endlessly, to us and to the board, as soon
+        as something is sent the next time the port is opened. Seen right
+        after uploads, which is why `flash` ends with this.
+        """
+        deadline = time.monotonic() + at_most
+        quiet_since = time.monotonic()
+        while time.monotonic() < deadline and time.monotonic() - quiet_since < quiet_seconds:
+            if self.read():
+                quiet_since = time.monotonic()
 
     def restart(self):
         self.link.dtr = False  # boot pin idle: start the app, not the uploader
@@ -251,6 +268,9 @@ def flash(args):
     build(args)
     arduino("upload", "--fqbn", FQBN, "--port", port, "--input-dir", str(BUILD / args.app),
             str(APPS / args.app))
+    with Board(port) as board:
+        board.restart()
+        board.drain()
 
 
 def monitor(args):

@@ -1,4 +1,5 @@
-// Games: the list of what the menu can start.
+// Games: the list of what the menu can start. Each one opens the next: the
+// ski opens the tower, the tower opens "A ton tour".
 //
 // To add a game: write it like the ski or the tower (a header with begin()
 // and update() inside its own namespace), include it here and add one entry
@@ -10,6 +11,7 @@
 
 #include "../ski/SkiGame.h"
 #include "../tower/TowerGame.h"
+#include "../your_turn/YourTurn.h"
 
 struct Game {
   const char *name;
@@ -78,6 +80,27 @@ inline void paintTowerPicture(Adafruit_GFX &g, int16_t top) {
   g.fillCircle(52, top + 31, 2, rgb(232, 180, 140));
 }
 
+// A small QR code: three corner marks and a sprinkle of squares.
+inline void paintYourTurnPicture(Adafruit_GFX &g, int16_t top) {
+  constexpr int16_t LEFT = 18, SIDE = 36, MARK = 14;
+  constexpr uint16_t INK = rgb(20, 40, 80), PAPER = rgb(255, 255, 255);
+  top += 12;
+  g.fillRect(LEFT - 2, top - 2, SIDE + 4, SIDE + 4, PAPER);
+  for (int16_t y = 0; y < SIDE; y += 2) {
+    for (int16_t x = 0; x < SIDE; x += 2) {
+      if (tower::scramble(x * 57 + y * 13) % 2) g.fillRect(LEFT + x, top + y, 2, 2, INK);
+    }
+  }
+  for (int8_t corner = 0; corner < 3; corner++) {
+    int16_t x = LEFT + (corner == 1 ? SIDE - MARK : 0), y = top + (corner == 2 ? SIDE - MARK : 0);
+    g.fillRect(x - 2, y - 2, MARK + 4, MARK + 4, PAPER);
+    g.fillRect(x, y, MARK, MARK, INK);
+    g.fillRect(x + 2, y + 2, MARK - 4, MARK - 4, PAPER);
+    g.fillRect(x + 4, y + 4, MARK - 8, MARK - 8, INK);
+  }
+  g.drawRect(LEFT - 3, top - 3, SIDE + 6, SIDE + 6, PAPER);
+}
+
 static_assert(ski::UNLOCK_METERS == 1000, "the tower's howToOpen text below says 1 km");
 
 // Letters with accents are written as codes: \x85 = à, \x88 = ê, \x90 = É.
@@ -111,6 +134,18 @@ const Game GAMES[] = {
           tower::begin();
         },
         tower::update,
+    },
+    {
+        "A ton tour :)",
+        paintYourTurnPicture,
+        [](char *text, size_t size) { snprintf(text, size, "Le code de ce gadget"); },
+        [] { return tower::completed ? 1.0f : 0.0f; },
+        "Allume la tour pour ouvrir",
+        [] {
+          yourturn::backToMenu = backToMenu;
+          yourturn::begin();
+        },
+        yourturn::update,
     },
 };
 

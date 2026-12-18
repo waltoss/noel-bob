@@ -9,8 +9,9 @@
 #include <Easel.h>
 #include <Shapes.h>
 
+#include <Picture.h>
+
 #include "Games.h"
-#include "Picture.h"
 
 // --- Tunables: texts and layout
 constexpr char MENU_TITLE[] = "Les jeux de Bob";

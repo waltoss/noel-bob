@@ -127,6 +127,13 @@ void setUnlocked(bool open) {
   loadScores();
 }
 
+// Sets the best distance by hand (to put back a record that was lost).
+void setBest(uint32_t meters) {
+  scores.begin("ski");
+  scores.putUInt("best", meters);
+  loadScores();
+}
+
 // Forgets them: back to a brand new board.
 void resetScores() {
   scores.begin("ski");

@@ -2,27 +2,31 @@
 // tap a card to start its game.
 //   - "Bob au ski" is open from the start.
 //   - "Bob à CMA-CGM" stays locked until Bob skis 1 km in one run.
-//   - the "?" cards are waiting for future games.
+//   - "A ton tour :)" stays locked until he has lit the whole tower.
+//   - the "?" card is waiting for a future game.
 // To come back here: the Menu button after a ski run, the "<" in the corner of
 // the tower, or the board's reset button.
 //   python gadget.py flash
 //   python gadget.py screenshot   saves the menu to build/screenshot.png
 //
 // Serial commands while the menu is showing (type them in `python gadget.py monitor`):
-//   s = screenshot   1 = start the ski   2 = start the tower
-//   u = unlock the tower without skiing   l = lock it again (the record is kept)
-//   r = forget everything: record and unlock (do this before wrapping the gift!)
+//   s            screenshot (no Enter needed)
+//   1, 2, 3      pick that card (no Enter needed)
+//   unlock       open every game without playing
+//   lock         lock them again (the record is kept)
+//   record 850   set the ski record, in metres
+//   reset        forget everything: record and unlocks (do this before wrapping the gift!)
 //
 // Where things are:
 //   Games.h     the list of games (add a game there)
 //   Cards.h     what the menu looks like
-//   Picture.h   the menu's picture, kept in memory
-//   Snowfall.h  the snow falling in front of it
+//   Snowfall.h  the snow falling in front of the menu's picture
 //   menu.ino    this file: what a tap does
 
 #include <Easel.h>
 
-#include "Picture.h"
+#include <Picture.h>
+
 #include "Snowfall.h"
 #include "Games.h"
 #include "Cards.h"
@@ -134,26 +138,63 @@ void followStylus() {
   }
 }
 
-void obeySerial() {
-  if (!Serial.available()) return;
-  switch (Serial.read()) {
-    case 's': sendScreenshot(); return;
-    case '1': choose(0); return;
-    case '2': choose(1); return;
-    case 'u': ski::setUnlocked(true); break;
-    case 'l': ski::setUnlocked(false); break;
-    case 'r': ski::resetScores(); break;
-    default: return;
+void printProgress() {
+  Serial.printf("menu: best %lu m, tower %s, tower %s\n", (unsigned long)ski::bestMeters,
+                ski::unlocked ? "unlocked" : "locked", tower::completed ? "completed" : "not completed");
+}
+
+// Commands that change what is saved on the board. They are whole words,
+// ended by Enter: noise on the serial link (there is some right after an
+// upload) can look like a stray letter, but never like "reset".
+void obeyWord(const char *word) {
+  if (strcmp(word, "unlock") == 0) {
+    ski::setUnlocked(true);
+    tower::setCompleted(true);
+  } else if (strcmp(word, "lock") == 0) {
+    ski::setUnlocked(false);
+    tower::setCompleted(false);
+  } else if (strcmp(word, "reset") == 0) {
+    ski::resetScores();
+    tower::setCompleted(false);
+  } else if (strncmp(word, "record ", 7) == 0) {
+    ski::setBest(strtoul(word + 7, nullptr, 10));
+  } else {
+    return;
   }
-  Serial.printf("menu: best %lu m, tower %s\n", (unsigned long)ski::bestMeters, ski::unlocked ? "unlocked" : "locked");
+  printProgress();
   showMenu();
+}
+
+// Harmless commands are a single key, so that tools need not send Enter.
+bool obeyKey(char key) {
+  if (key == 's') sendScreenshot();
+  else if (key >= '1' && key < '1' + GAME_COUNT) choose(key - '1');
+  else return false;
+  return true;
+}
+
+void obeySerial() {
+  static char word[16];
+  static uint8_t length = 0;
+  while (picture && Serial.available()) {  // `picture` is gone once a game was picked
+    char letter = Serial.read();
+    if (letter == '\n' || letter == '\r') {
+      word[min<uint8_t>(length, sizeof(word) - 1)] = 0;
+      if (length > 0 && length < sizeof(word)) obeyWord(word);
+      length = 0;
+    } else if (length == 0 && obeyKey(letter)) {
+      // done
+    } else if (length < sizeof(word)) {
+      word[length++] = letter;  // longer than any command: ignored at the next Enter
+    }
+  }
 }
 
 void updateMenu() {
   snow->update();
   followStylus();
   endNudgeWhenDone();
-  if (!playing) obeySerial();
+  obeySerial();
 }
 
 void setup() {
@@ -161,12 +202,13 @@ void setup() {
   easel::setOrientation(easel::Orientation::Portrait);
   randomSeed(esp_random());
   ski::loadScores();
+  tower::loadProgress();
 
   picture = new Picture();
   snow = new Snowfall(*picture);
   showMenu();
-  Serial.printf("menu: best %lu m, tower %s, free memory %lu bytes%s\n", (unsigned long)ski::bestMeters,
-                ski::unlocked ? "unlocked" : "locked", (unsigned long)ESP.getFreeHeap(),
+  printProgress();
+  Serial.printf("menu: free memory %lu bytes%s\n", (unsigned long)ESP.getFreeHeap(),
                 picture->complete() ? "" : " (not enough for the whole picture!)");
 }
 
