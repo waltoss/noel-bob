@@ -1,7 +1,7 @@
 // Hardware check: proves the wiring works.
 // Shows a colour test pattern, then a dot follows the stylus while a status
 // bar shows the raw and calibrated touch values.
-//   make flash APP=hardware_check
+//   python gadget.py flash hardware_check
 
 #include <Easel.h>
 

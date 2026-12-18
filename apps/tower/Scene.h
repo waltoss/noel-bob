@@ -11,6 +11,8 @@
 
 using easel::rgb;
 
+namespace tower {
+
 constexpr int16_t SCENE_WIDTH = 240;
 constexpr int16_t SCENE_HEIGHT = 320;
 
@@ -249,3 +251,5 @@ inline bool buildScene() {
   }
   return true;
 }
+
+}  // namespace tower

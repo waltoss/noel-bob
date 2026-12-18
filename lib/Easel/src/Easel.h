@@ -12,7 +12,7 @@ namespace easel {
 constexpr int16_t SCREEN_WIDTH = 320;
 constexpr int16_t SCREEN_HEIGHT = 240;
 
-// Speed of the USB serial link (used by `make monitor` / `make log`).
+// Speed of the USB serial link (used by `python gadget.py monitor` and `log`).
 constexpr uint32_t SERIAL_BAUD = 115200;
 
 struct TouchPoint {

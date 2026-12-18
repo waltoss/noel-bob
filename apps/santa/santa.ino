@@ -1,8 +1,8 @@
 // Santa: an animated Santa stands in the snow. Half of the flakes pass in
 // front of him, the other half land on him and build up on his hat, shoulders
 // and arms. Tap him and he shakes the snow off.
-//   make flash APP=santa
-//   make screenshot        saves what the board is drawing to build/screenshot.png
+//   python gadget.py flash santa
+//   python gadget.py screenshot   saves what the board is drawing to build/screenshot.png
 
 #include <Easel.h>
 
@@ -219,7 +219,7 @@ void handleTouch() {
   if (onSanta && shakeLeft <= 0) shakeLeft = SHAKE_SECONDS;
 }
 
-// Sends the sprite over serial as text, for `make screenshot`.
+// Sends the sprite over serial as text, for `python gadget.py screenshot`.
 void sendScreenshot() {
   const uint16_t *pixels = sprite.getBuffer();
   Serial.printf("SHOT %d %d\n", SPRITE_WIDTH, SPRITE_HEIGHT);

@@ -1,7 +1,7 @@
 // Snow: flakes fall and pile up on the ground and on whatever you draw.
 // Press harder for a thicker brush. The top bar shows the frame rate and the
 // pressure reading; tap "effacer" to start over.
-//   make flash APP=snow
+//   python gadget.py flash snow
 
 #include <Easel.h>
 

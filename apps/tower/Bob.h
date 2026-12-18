@@ -12,6 +12,8 @@
 using easel::Point;
 using easel::rgb;
 
+namespace tower {
+
 // --- Tunable: true = the photo cut-out (BobHead.h), false = pixel art (BobHeadPixel.h)
 constexpr bool PHOTO_HEAD = true;
 
@@ -116,3 +118,5 @@ inline void drawBob(Adafruit_GFX &g, const BobPose &pose) {
                 gripShoulder.y + (pose.grip.y - gripShoulder.y) * 0.78f};
   fillDisc(g, cuff, 4, FUR);
 }
+
+}  // namespace tower

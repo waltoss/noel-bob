@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate .vscode/c_cpp_properties.json from the last build.
+"""Generate .vscode/c_cpp_properties.json from the last build (called by gadget.py build).
 
 The ESP32 headers (Preferences.h, SPI.h...) live deep inside the Arduino
 toolchain. This reads the exact compiler flags of the build and hands the
@@ -46,16 +46,17 @@ def parse(args):
     return args[0], includes, defines
 
 
-def main() -> int:
-    database = Path(sys.argv[1]) / "compile_commands.json"
+def update(build_dir):
+    """Rewrites .vscode/c_cpp_properties.json from the build in `build_dir`."""
+    database = Path(build_dir) / "compile_commands.json"
     if not database.is_file():
         print(f"ide_config: {database} not found, skipping")
-        return 0
+        return
     entries = json.loads(database.read_text())
     sketch = next((e for e in entries if e["file"].endswith(".ino.cpp")), None)
     if sketch is None:
         print("ide_config: no sketch entry in compile_commands.json, skipping")
-        return 0
+        return
     args = sketch.get("arguments") or shlex.split(sketch["command"])
     compiler, includes, defines = parse(args)
 
@@ -82,8 +83,7 @@ def main() -> int:
             "files.associations": {"*.ino": "cpp"},
         }, indent=2) + "\n")
     print(f"ide_config: editor config updated ({len(includes)} include paths)")
-    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    update(sys.argv[1])

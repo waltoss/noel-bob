@@ -1,6 +1,6 @@
 // Touch calibration: press the four targets, then scribble to check the result.
 // The calibration is saved on the ESP32 and reused by every other app.
-//   make flash APP=calibration
+//   python gadget.py flash calibration
 
 #include <Easel.h>
 
